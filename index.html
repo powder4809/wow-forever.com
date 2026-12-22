@@ -4,48 +4,64 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>兄弟們要進城｜團本活動報名</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
-  :root{--bg:#0c0908;--panel:#16110f;--card:#191311;--bd:#362822;--gold:#eab96b;--red:#c93338;--txt:#f5f0eb;--mut:#a39589}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:radial-gradient(circle at 50% 0%,#241412 0%,#0c0908 65%);background-color:var(--bg);color:var(--txt);font-family:"Microsoft JhengHei",sans-serif;line-height:1.6;min-height:100vh}
-  nav{display:flex;justify-content:space-between;align-items:center;padding:0.85rem 2rem;background:rgba(14,10,9,0.95);border-bottom:1px solid var(--bd);flex-wrap:wrap;gap:1rem;position:sticky;top:0;z-index:50}
-  .nav-l{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
-  .logo{font-weight:800;font-size:1.1rem;color:var(--gold)}
-  .nav-links span{font-size:0.9rem;color:var(--mut);cursor:pointer;margin-right:1.1rem}
-  .nav-links span.active,.nav-links span:hover{color:#fff;font-weight:bold}
-  .btn-dc{background:#5865F2;color:#fff;border:none;padding:0.45rem 1rem;border-radius:6px;font-weight:bold;cursor:pointer}
-  .hero{max-width:1020px;margin:1.8rem auto 0;padding:2.5rem 1.5rem;text-align:center;background:linear-gradient(180deg,rgba(42,24,20,0.55) 0%,rgba(18,13,12,0.85) 100%);border:1px solid var(--bd);border-radius:12px}
-  .hero h1{font-size:2.8rem;color:var(--gold);letter-spacing:4px;margin:0.3rem 0;font-weight:900}
-  .wrap{max-width:1020px;margin:1.5rem auto;padding:0 1rem}
+  :root{--bg:#0d0908;--panel:#15100e;--card:#181210;--bd:#2e231f;--gold:#e6b86a;--red:#c42b3b;--red-h:#d63344;--txt:#f4efe9;--mut:#9e9187}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:"Noto Sans TC",-apple-system,BlinkMacSystemFont,sans-serif}
+  body{background:radial-gradient(ellipse at 50% 0%,#261311 0%,#0d0908 60%);background-color:var(--bg);color:var(--txt);line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:0.8rem 2rem;background:rgba(13,9,8,0.92);border-bottom:1px solid var(--bd);flex-wrap:wrap;gap:1rem;position:sticky;top:0;z-index:50}
+  .nav-l{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+  .logo{font-weight:900;font-size:1.05rem;color:var(--gold);letter-spacing:0.5px}
+  .nav-links span{font-size:0.88rem;color:var(--mut);cursor:pointer;margin-right:1.1rem;font-weight:500;transition:0.2s}
+  .nav-links span.active,.nav-links span:hover{color:#fff;font-weight:700}
+  .btn-dc{background:#5865F2;color:#fff;border:none;padding:0.45rem 1rem;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.85rem}
+  .hero{max-width:1040px;margin:1.8rem auto 0;padding:2.5rem 1.5rem;text-align:center;background:linear-gradient(180deg,rgba(45,22,20,0.5) 0%,rgba(19,13,12,0.85) 100%);border:1px solid var(--bd);border-radius:12px}
+  .hero-sub1{color:var(--gold);font-size:0.82rem;letter-spacing:3px;font-weight:500;margin-bottom:0.35rem}
+  .hero h1{font-size:2.75rem;color:var(--gold);letter-spacing:4px;margin-bottom:0.4rem;font-weight:900}
+  .hero-sub2{color:var(--mut);font-size:0.9rem}
+  .wrap{max-width:1040px;margin:1.5rem auto;padding:0 1rem}
   .tabs{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1.1rem}
-  .tab{background:var(--panel);border:1px solid var(--bd);color:var(--mut);padding:0.45rem 1.15rem;border-radius:20px;cursor:pointer}
-  .tab.active{background:var(--red);color:#fff;border-color:var(--red);font-weight:bold}
-  .notice{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:0.9rem 1.25rem;margin-bottom:1.2rem;flex-wrap:wrap;gap:0.8rem}
-  .btn-red{background:var(--red);color:#fff;border:none;padding:0.55rem 1.15rem;border-radius:6px;font-weight:bold;cursor:pointer}
-  .filters{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
-  .f-item{width:200px}
-  .f-item label{display:block;font-size:0.78rem;color:var(--mut);margin-bottom:0.3rem}
-  .f-item select{width:100%;padding:0.55rem;background:var(--panel);color:#fff;border:1px solid var(--bd);border-radius:6px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.25rem}
+  .tab{background:var(--panel);border:1px solid var(--bd);color:var(--mut);padding:0.42rem 1.15rem;border-radius:20px;cursor:pointer;font-size:0.86rem;font-weight:500}
+  .tab.active{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+  .notice{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:0.85rem 1.25rem;margin-bottom:1.2rem;flex-wrap:wrap;gap:0.8rem}
+  .notice span{color:var(--mut);font-size:0.88rem}
+  .btn-red{background:var(--red);color:#fff;border:none;padding:0.52rem 1.15rem;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.86rem;transition:0.2s}
+  .btn-red:hover{background:var(--red-h)}
+  .filters{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.3rem}
+  .f-item{width:190px}
+  .f-item label{display:block;font-size:0.76rem;color:var(--mut);margin-bottom:0.35rem}
+  .f-item select{width:100%;padding:0.52rem 0.7rem;background:var(--panel);color:#fff;border:1px solid var(--bd);border-radius:6px;font-size:0.86rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:1.25rem}
   .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:1.35rem;display:flex;flex-direction:column;justify-content:space-between}
-  .c-head{display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;margin-bottom:0.5rem}
-  .badge{background:rgba(34,197,94,0.12);color:#4ade80;border:1px solid rgba(34,197,94,0.25);padding:0.12rem 0.6rem;border-radius:12px;font-size:0.75rem}
-  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:0.55rem;margin:1rem 0}
-  .r-box{background:#110c0b;border:1px solid var(--bd);border-radius:8px;padding:0.6rem 0.4rem;text-align:center}
-  .dots{display:flex;justify-content:center;gap:2px;margin:0.25rem 0}
-  .dot{width:5px;height:5px;border-radius:1px;background:#332620}
+  .c-head{display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;margin-bottom:0.55rem}
+  .badge{background:rgba(34,197,94,0.12);color:#4ade80;border:1px solid rgba(34,197,94,0.28);padding:0.12rem 0.6rem;border-radius:12px;font-size:0.74rem;font-weight:500}
+  .c-title{font-size:1.32rem;font-weight:700;color:#fff;margin-bottom:0.3rem;letter-spacing:0.3px}
+  .c-time{font-size:0.86rem;color:#dcd3ca;margin-bottom:0.2rem}
+  .c-meta{font-size:0.84rem;color:var(--mut);line-height:1.5}
+  .c-pend{color:#eab308;font-weight:700;font-size:0.84rem;margin-bottom:0.9rem;min-height:1.2rem}
+  .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:0.55rem;margin-bottom:1rem}
+  .r-box{background:#110c0b;border:1px solid var(--bd);border-radius:8px;padding:0.55rem 0.35rem;text-align:center}
+  .r-lbl{font-size:0.76rem;color:var(--mut)}
+  .r-val{font-size:1.12rem;font-weight:700;color:#fff;margin:0.1rem 0}
+  .dots{display:flex;justify-content:center;flex-wrap:wrap;gap:2px;margin:0.25rem 0}
+  .dot{width:5px;height:5px;border-radius:1px;background:#2f241f}
   .dot.on{background:var(--gold)}
-  .note{border-top:1px solid var(--bd);padding-top:0.8rem;font-size:0.86rem;color:#dfd7ce;margin-bottom:1.1rem;white-space:pre-line}
+  .r-bch{font-size:0.72rem;color:var(--mut)}
+  .note{border-top:1px solid var(--bd);padding-top:0.8rem;font-size:0.85rem;color:#dcd3ca;margin-bottom:1.1rem;white-space:pre-line;line-height:1.65}
+  .btn-card{width:100%;background:var(--red);color:#fff;border:none;padding:0.62rem;border-radius:8px;font-weight:700;cursor:pointer;font-size:0.88rem;letter-spacing:0.5px}
+  .btn-card:hover{background:var(--red-h)}
   .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);justify-content:center;align-items:center;z-index:99;padding:1rem}
   .modal.open{display:flex}
   .m-box{background:var(--panel);border:1px solid var(--gold);border-radius:10px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;padding:1.5rem}
   .f-row{margin-bottom:0.8rem}
-  .f-row label{display:block;font-size:0.82rem;color:var(--mut);margin-bottom:0.3rem}
-  .f-row input,.f-row select,.f-row textarea{width:100%;padding:0.55rem;background:#0e0a09;border:1px solid var(--bd);color:#fff;border-radius:5px}
+  .f-row label{display:block;font-size:0.8rem;color:var(--mut);margin-bottom:0.3rem}
+  .f-row input,.f-row select,.f-row textarea{width:100%;padding:0.55rem;background:#0d0908;border:1px solid var(--bd);color:#fff;border-radius:5px;font-size:0.88rem}
   .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem}
-  .p-row{display:flex;justify-content:space-between;align-items:center;background:#0e0a09;padding:0.5rem 0.75rem;border-radius:5px;margin-bottom:0.4rem;font-size:0.86rem}
-  .mini{padding:0.2rem 0.5rem;font-size:0.75rem;border:1px solid var(--bd);background:var(--card);color:#fff;border-radius:4px;cursor:pointer;margin-left:0.2rem}
-  footer{text-align:center;padding:2rem;color:var(--mut);font-size:0.82rem;border-top:1px solid var(--bd);margin-top:3rem}
+  .p-row{display:flex;justify-content:space-between;align-items:center;background:#0d0908;padding:0.5rem 0.75rem;border-radius:5px;margin-bottom:0.4rem;font-size:0.85rem}
+  .mini{padding:0.2rem 0.5rem;font-size:0.74rem;border:1px solid var(--bd);background:var(--card);color:#fff;border-radius:4px;cursor:pointer;margin-left:0.2rem}
+  footer{text-align:center;padding:2rem;color:var(--mut);font-size:0.8rem;border-top:1px solid var(--bd);margin-top:3rem}
 </style>
 </head>
 <body>
@@ -54,13 +70,13 @@
   <button class="btn-dc" id="authBtn" onclick="login()">用 Discord 登入</button>
 </nav>
 <section class="hero">
-  <div style="color:var(--gold);font-size:0.85rem;letter-spacing:3px">團本與臨時揪團</div>
+  <div class="hero-sub1">團本與臨時揪團</div>
   <h1>兄弟們要進城</h1>
-  <div style="color:var(--mut);font-size:0.92rem" id="sub">活動行事曆、報名與審核 · 團長 Terison</div>
+  <div class="hero-sub2" id="sub">活動行事曆、報名與審核 · 團長 Terison</div>
 </section>
 <main class="wrap">
   <div class="tabs"><button class="tab active" onclick="setMode('ALL',this)">所有活動</button><button class="tab" onclick="setMode('團本',this)">團本</button><button class="tab" onclick="setMode('臨時揪團',this)">臨時揪團</button></div>
-  <div class="notice"><span style="color:var(--mut);font-size:0.9rem">所有人都能開臨時團，開團後可自行審核報名者。</span><button class="btn-red" id="openBtn" onclick="tryOpen()">登入後開立臨時團</button></div>
+  <div class="notice"><span>所有人都能開臨時團，開團後可自行審核報名者。</span><button class="btn-red" id="openBtn" onclick="tryOpen()">登入後開立臨時團</button></div>
   <div class="filters">
     <div class="f-item"><label>依團長</label><select id="fLead" onchange="draw()"><option value="ALL">全部團長</option></select></div>
     <div class="f-item"><label>依團本／活動</label><select id="fDung" onchange="draw()"><option value="ALL">全部活動</option></select></div>
@@ -90,8 +106,8 @@
 <footer>兄弟們要進城 · 全站活動時間以台灣時間（UTC+8）為準</footer>
 <script>
 let mode="ALL",user=null,curId=null;
-let raids=JSON.parse(localStorage.getItem("b_raids"))||[{id:1,cat:"團本",dung:"海加爾山之巔-20人",tit:"臨時清CD-G團",time:"2026/12/22（週二） 21:00（台灣時間）",lead:"Terison",lim:{t:3,h:5,d:12},note:"因成團時間比較臨時 本週使用G團形式\n50/10\n※初次帶團團隊，如有需要改進的地方還請各位多多指正與包含※",signs:[{id:1,name:"Terison",cls:"戰士",role:"tank",st:"approved"},{id:2,name:"暗影行者",cls:"盜賊",role:"dps",st:"pending"}]}];
-const save=()=>localStorage.setItem("b_raids",JSON.stringify(raids));
+let raids=JSON.parse(localStorage.getItem("b_raids_font"))||[{id:1,cat:"團本",dung:"海加爾山之巔-20人",tit:"臨時清CD-G團",time:"2026/12/22（週二） 21:00（台灣時間）",lead:"Terison",lim:{t:3,h:5,d:12},note:"因成團時間比較臨時 本週使用G團形式\n50/10\n※初次帶團團隊，如有需要改進的地方還請各位多多指正與包含※",signs:[{id:1,name:"Terison",cls:"戰士",role:"tank",st:"approved"},{id:2,name:"暗影行者",cls:"盜賊",role:"dps",st:"pending"}]}];
+const save=()=>localStorage.setItem("b_raids_font",JSON.stringify(raids));
 function login(){if(!user){let n=prompt("輸入 Discord 名稱：","Terison");if(n){user=n.trim();document.getElementById("authBtn").innerText="已登入："+user;document.getElementById("openBtn").innerText="開立臨時團";document.getElementById("sub").innerText="活動行事曆、報名與審核 · 團長 "+user;}}else{user=null;document.getElementById("authBtn").innerText="用 Discord 登入";document.getElementById("openBtn").innerText="登入後開立臨時團";}draw();}
 function tryOpen(){if(!user){alert("請先登入！");login();return;}document.getElementById("cModal").classList.add("open");}
 function setMode(m,el){mode=m;document.querySelectorAll(".tab,.nav-links span").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");draw();}
@@ -107,7 +123,7 @@ function draw(){
     const t=r.signs.filter(s=>s.role==="tank"&&s.st==="approved").length,h=r.signs.filter(s=>s.role==="heal"&&s.st==="approved").length,d=r.signs.filter(s=>s.role==="dps"&&s.st==="approved").length;
     const bt=r.signs.filter(s=>s.role==="tank"&&s.st==="bench").length,bh=r.signs.filter(s=>s.role==="heal"&&s.st==="bench").length,bd=r.signs.filter(s=>s.role==="dps"&&s.st==="bench").length;
     const p=r.signs.filter(s=>s.st==="pending").length;
-    return `<div class="card"><div><div class="c-head"><span style="color:var(--gold);font-weight:bold">${r.cat} · ${r.dung}</span><span class="badge">報名開放</span></div><h2 style="font-size:1.35rem;margin-bottom:0.3rem">${r.tit}</h2><div style="font-size:0.88rem;color:#e2dcd5">${r.time}</div><div style="font-size:0.86rem;color:var(--mut);margin:0.3rem 0 1rem">${r.lim.t+r.lim.h+r.lim.d} 人 · 正取 ${t+h+d} 人 · 團長 <b>${r.lead}</b> ${p?`<span style="color:#fbbf24;font-weight:bold">待審核 ${p} 人</span>`:""}</div><div class="roles"><div class="r-box"><div style="font-size:0.78rem;color:var(--mut)">坦克</div><div style="font-size:1.15rem;font-weight:bold">${t}/ ${r.lim.t}</div>${dots(t,r.lim.t)}<div style="font-size:0.74rem;color:var(--mut)">備取 ${bt}</div></div><div class="r-box"><div style="font-size:0.78rem;color:var(--mut)">治療</div><div style="font-size:1.15rem;font-weight:bold">${h}/ ${r.lim.h}</div>${dots(h,r.lim.h)}<div style="font-size:0.74rem;color:var(--mut)">備取 ${bh}</div></div><div class="r-box"><div style="font-size:0.78rem;color:var(--mut)">輸出</div><div style="font-size:1.15rem;font-weight:bold">${d}/ ${r.lim.d}</div>${dots(d,r.lim.d)}<div style="font-size:0.74rem;color:var(--mut)">備取 ${bd}</div></div></div>${r.note?`<div class="note">${r.note}</div>`:""}</div><button class="btn-red" style="width:100%" onclick="openD(${r.id})">查看與報名</button></div>`;
+    return `<div class="card"><div><div class="c-head"><span style="color:var(--gold);font-weight:700">${r.cat} · ${r.dung}</span><span class="badge">報名開放</span></div><h2 class="c-title">${r.tit}</h2><div class="c-time">${r.time}</div><div class="c-meta">${r.lim.t+r.lim.h+r.lim.d} 人 · 正取 ${t+h+d} 人 · 團長 ${r.lead}</div><div class="c-pend">${p?`待審核 ${p} 人`:""}</div><div class="roles"><div class="r-box"><div class="r-lbl">坦克</div><div class="r-val">${t}/${r.lim.t}</div>${dots(t,r.lim.t)}<div class="r-bch">備取 ${bt}</div></div><div class="r-box"><div class="r-lbl">治療</div><div class="r-val">${h}/${r.lim.h}</div>${dots(h,r.lim.h)}<div class="r-bch">備取 ${bh}</div></div><div class="r-box"><div class="r-lbl">輸出</div><div class="r-val">${d}/${r.lim.d}</div>${dots(d,r.lim.d)}<div class="r-bch">備取 ${bd}</div></div></div>${r.note?`<div class="note">${r.note}</div>`:""}</div><button class="btn-card" onclick="openD(${r.id})">查看與報名</button></div>`;
   }).join("")+'</div>';
 }
 function addRaid(e){e.preventDefault();raids.unshift({id:Date.now(),cat:document.getElementById("nCat").value,dung:document.getElementById("nDung").value,tit:document.getElementById("nTit").value,time:document.getElementById("nTime").value,lead:user||"Terison",lim:{t:+document.getElementById("mT").value,h:+document.getElementById("mH").value,d:+document.getElementById("mD").value},note:document.getElementById("nNote").value,signs:[]});save();closeM("cModal");e.target.reset();draw();}
