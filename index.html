@@ -43,6 +43,8 @@
   .f-row{margin-bottom:0.85rem}
   .f-row label{display:block;font-size:0.8rem;color:var(--mut);margin-bottom:0.3rem}
   .f-row input,.f-row select,.f-row textarea{width:100%;padding:0.55rem;background:#0d0908;border:1px solid var(--bd);color:#fff;border-radius:5px;font-size:0.88rem}
+  input[type="datetime-local"]{color-scheme:dark;cursor:pointer}
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator{background-color:#e6b86a;border-radius:4px;padding:5px;cursor:pointer}
   .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.5rem}
   footer{text-align:center;padding:2rem;color:var(--mut);font-size:0.8rem;border-top:1px solid var(--bd);margin-top:3rem}
 </style>
@@ -55,11 +57,11 @@
 <section class="hero">
   <div style="color:var(--gold);font-size:0.82rem;letter-spacing:3px">團本與臨時揪團</div>
   <h1>兄弟們要進城</h1>
-  <div style="color:var(--mut);font-size:0.9rem" id="sub">活動行事曆與團隊排程 · 團長 Terison</div>
+  <div style="color:var(--mut);font-size:0.9rem" id="sub">活動行事曆與團隊排程 · 登入後可建立排程</div>
 </section>
 <main class="wrap">
   <div class="tabs"><button class="tab active" onclick="setMode('ALL',this)">所有活動</button><button class="tab" onclick="setMode('固定團',this)">固定團</button><button class="tab" onclick="setMode('臨時揪團',this)">臨時揪團</button><button class="tab" onclick="setMode('深夜團',this)">深夜團</button></div>
-  <div class="notice"><span style="color:var(--mut);font-size:0.88rem">自由建立固定團、臨時團與深夜團排程。</span><div style="display:flex;gap:0.5rem;flex-wrap:wrap"><button class="btn-gold" onclick="openCreate('固定團')">開立固定團</button><button class="btn-red" onclick="openCreate('臨時揪團')">開立臨時團</button><button class="btn-gold" onclick="openCreate('深夜團')">開立深夜團</button></div></div>
+  <div class="notice"><span style="color:var(--mut);font-size:0.88rem" id="noticeTxt">請先登入後再建立固定團、臨時團或深夜團排程。</span><div style="display:flex;gap:0.5rem;flex-wrap:wrap"><button class="btn-gold" onclick="openCreate('固定團')">開立固定團</button><button class="btn-red" onclick="openCreate('臨時揪團')">開立臨時團</button><button class="btn-gold" onclick="openCreate('深夜團')">開立深夜團</button></div></div>
   <div class="filters">
     <div class="f-item"><label>依團長</label><select id="fLead" onchange="draw()"><option value="ALL">全部團長</option></select></div>
     <div class="f-item"><label>依團本／活動</label><select id="fDung" onchange="draw()"><option value="ALL">全部活動</option></select></div>
@@ -69,10 +71,11 @@
 <div class="modal" id="cModal"><div class="m-box">
   <div style="display:flex;justify-content:space-between;margin-bottom:1rem"><h3 id="mTitle">開立團隊排程</h3><button style="background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer" onclick="closeM()">&times;</button></div>
   <form onsubmit="addRaid(event)">
-    <div class="f-row"><label>類型</label><select id="nCat"><option>固定團</option><option>臨時揪團</option><option>深夜團</option></select></div>
+    <div class="f-row"><label>類型</label><select id="nCat" onchange="toggleTime()"><option value="固定團">固定團</option><option value="臨時揪團">臨時揪團</option><option value="深夜團">深夜團</option></select></div>
     <div class="f-row"><label>團本／活動名稱</label><input id="nDung" placeholder="海加爾山之巔-20人" required /></div>
     <div class="f-row"><label>活動標題</label><input id="nTit" placeholder="週五固定團 / 臨時清CD-G團" required /></div>
-    <div class="f-row"><label>開團時間（固定團請直接輸入每週固定時段）</label><input id="nTime" placeholder="每週五 21:00（台灣時間）" required /></div>
+    <div class="f-row" id="rowText"><label>固定開團時間（直接輸入每週固定時段）</label><input type="text" id="nTextTime" placeholder="每週五 21:00（台灣時間）" /></div>
+    <div class="f-row" id="rowPick" style="display:none"><label>臨時開團日期與時間（點擊框框或右側金色日曆選擇）</label><input type="datetime-local" id="nPickTime" onclick="if(this.showPicker)this.showPicker()" /></div>
     <div class="g3"><div class="f-row"><label>坦克</label><input type="number" id="mT" value="3" /></div><div class="f-row"><label>治療</label><input type="number" id="mH" value="5" /></div><div class="f-row"><label>輸出</label><input type="number" id="mD" value="12" /></div></div>
     <div class="f-row"><label>出團規則與說明</label><textarea id="nNote" rows="3" placeholder="填寫集合時間、分裝規則等"></textarea></div>
     <button class="btn-red" style="width:100%">確認發布</button>
@@ -80,11 +83,43 @@
 </div></div>
 <footer>兄弟們要進城 · 全站活動時間以台灣時間（UTC+8）為準</footer>
 <script>
-let mode="ALL",user="Terison";
-let raids=JSON.parse(localStorage.getItem("b_empty_v1"))||[];
-const save=()=>localStorage.setItem("b_empty_v1",JSON.stringify(raids));
-function login(){let n=prompt("輸入團長名稱：",user||"Terison");if(n&&n.trim()){user=n.trim();document.getElementById("authBtn").innerText="團長："+user;document.getElementById("sub").innerText="活動行事曆與團隊排程 · 團長 "+user;}}
-function openCreate(c){document.getElementById("nCat").value=c;document.getElementById("mTitle").innerText="開立"+c;document.getElementById("cModal").classList.add("open");}
+let mode="ALL",user=JSON.parse(localStorage.getItem("b_user_auth"))||null;
+let raids=JSON.parse(localStorage.getItem("b_empty_v2"))||[];
+const save=()=>localStorage.setItem("b_empty_v2",JSON.stringify(raids));
+function updateAuthUI(){
+  if(user){
+    document.getElementById("authBtn").innerText="已登入："+user+"（登出）";
+    document.getElementById("sub").innerText="活動行事曆與團隊排程 · 團長 "+user;
+    document.getElementById("noticeTxt").innerText="已登入為 "+user+"，可隨時建立或管理團隊排程。";
+  }else{
+    document.getElementById("authBtn").innerText="用 Discord 登入";
+    document.getElementById("sub").innerText="活動行事曆與團隊排程 · 登入後可建立排程";
+    document.getElementById("noticeTxt").innerText="請先登入後再建立固定團、臨時團或深夜團排程。";
+  }
+}
+function login(){
+  if(!user){
+    let n=prompt("請輸入你的 Discord / 團長名稱：","Terison");
+    if(n&&n.trim()){user=n.trim();localStorage.setItem("b_user_auth",JSON.stringify(user));}
+  }else if(confirm("確定要登出嗎？")){
+    user=null;localStorage.removeItem("b_user_auth");
+  }
+  updateAuthUI();draw();
+}
+function toggleTime(){
+  const isTemp=document.getElementById("nCat").value==="臨時揪團";
+  document.getElementById("rowText").style.display=isTemp?"none":"block";
+  document.getElementById("rowPick").style.display=isTemp?"block":"none";
+  document.getElementById("nTextTime").required=!isTemp;
+  document.getElementById("nPickTime").required=isTemp;
+}
+function openCreate(c){
+  if(!user){alert("請先點擊右上角「用 Discord 登入」後再使用！");login();if(!user)return;}
+  document.getElementById("nCat").value=c;
+  document.getElementById("mTitle").innerText="開立"+c;
+  toggleTime();
+  document.getElementById("cModal").classList.add("open");
+}
 function closeM(){document.getElementById("cModal").classList.remove("open");}
 function setMode(m,el){mode=m;document.querySelectorAll(".tab,.nav-links span").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");draw();}
 function dots(m){let s="";for(let i=0;i<Math.min(m,15);i++)s+='<span class="dot"></span>';return '<div class="dots">'+s+'</div>';}
@@ -94,11 +129,17 @@ function draw(){
   fd.innerHTML='<option value="ALL">全部活動</option>'+[...new Set(raids.map(r=>r.dung))].map(d=>`<option>${d}</option>`).join("");
   if(cl)fl.value=cl;if(cd)fd.value=cd;
   const arr=raids.filter(r=>(mode==="ALL"||r.cat===mode)&&(fl.value==="ALL"||r.lead===fl.value)&&(fd.value==="ALL"||r.dung===fd.value));
-  document.getElementById("list").innerHTML=arr.length?'<div class="grid">'+arr.map(r=>`<div class="card"><div><div class="c-head"><span style="color:var(--gold);font-weight:700">${r.cat} · ${r.dung}</span><span class="badge">已排程</span></div><h2 style="font-size:1.32rem;font-weight:700;margin-bottom:0.3rem">${r.tit}</h2><div style="font-size:0.86rem;color:#dcd3ca">${r.time}</div><div style="font-size:0.84rem;color:var(--mut);margin:0.25rem 0 0.9rem">${r.lim.t+r.lim.h+r.lim.d} 人 · 團長 ${r.lead}</div><div class="roles"><div class="r-box"><div style="font-size:0.76rem;color:var(--mut)">坦克</div><div style="font-size:1.12rem;font-weight:700">${r.lim.t}</div>${dots(r.lim.t)}</div><div class="r-box"><div style="font-size:0.76rem;color:var(--mut)">治療</div><div style="font-size:1.12rem;font-weight:700">${r.lim.h}</div>${dots(r.lim.h)}</div><div class="r-box"><div style="font-size:0.76rem;color:var(--mut)">輸出</div><div style="font-size:1.12rem;font-weight:700">${r.lim.d}</div>${dots(r.lim.d)}</div></div>${r.note?`<div class="note">${r.note}</div>`:""}</div><button class="btn-red" style="width:100%" onclick="delR(${r.id})">刪除此排程</button></div>`).join("")+'</div>':'<p style="color:var(--mut);text-align:center;padding:3rem 1rem">目前尚未建立任何團隊排程，點擊上方按鈕即可新增！</p>';
+  document.getElementById("list").innerHTML=arr.length?'<div class="grid">'+arr.map(r=>`<div class="card"><div><div class="c-head"><span style="color:var(--gold);font-weight:700">${r.cat} · ${r.dung}</span><span class="badge">已排程</span></div><h2 style="font-size:1.32rem;font-weight:700;margin-bottom:0.3rem">${r.tit}</h2><div style="font-size:0.86rem;color:#dcd3ca">${r.time}</div><div style="font-size:0.84rem;color:var(--mut);margin:0.25rem 0 0.9rem">${r.lim.t+r.lim.h+r.lim.d} 人 · 團長 ${r.lead}</div><div class="roles"><div class="r-box"><div style="font-size:0.76rem;color:var(--mut)">坦克</div><div style="font-size:1.12rem;font-weight:700">${r.lim.t}</div>${dots(r.lim.t)}</div><div class="r-box"><div style="font-size:0.76rem;color:var(--mut)">治療</div><div style="font-size:1.12rem;font-weight:700">${r.lim.h}</div>${dots(r.lim.h)}</div><div class="r-box"><div style="font-size:0.76rem;color:var(--mut)">輸出</div><div style="font-size:1.12rem;font-weight:700">${r.lim.d}</div>${dots(r.lim.d)}</div></div>${r.note?`<div class="note">${r.note}</div>`:""}</div>${user===r.lead?`<button class="btn-red" style="width:100%" onclick="delR(${r.id})">刪除此排程</button>`:""}</div>`).join("")+'</div>':'<p style="color:var(--mut);text-align:center;padding:3rem 1rem">目前尚未建立任何團隊排程，登入後點擊上方按鈕即可新增！</p>';
 }
-function addRaid(e){e.preventDefault();raids.unshift({id:Date.now(),cat:document.getElementById("nCat").value,dung:document.getElementById("nDung").value,tit:document.getElementById("nTit").value,time:document.getElementById("nTime").value,lead:user,lim:{t:+document.getElementById("mT").value,h:+document.getElementById("mH").value,d:+document.getElementById("mD").value},note:document.getElementById("nNote").value});save();closeM();e.target.reset();draw();}
-function delR(id){if(confirm("確定要刪除此排程？")){raids=raids.filter(r=>r.id!==id);save();draw();}}
-draw();
+function addRaid(e){
+  e.preventDefault();
+  const c=document.getElementById("nCat").value;
+  const t=c==="臨時揪團"?document.getElementById("nPickTime").value.replace("T"," ")+"（台灣時間）":document.getElementById("nTextTime").value.trim();
+  raids.unshift({id:Date.now(),cat:c,dung:document.getElementById("nDung").value,tit:document.getElementById("nTit").value,time:t,lead:user,lim:{t:+document.getElementById("mT").value,h:+document.getElementById("mH").value,d:+document.getElementById("mD").value},note:document.getElementById("nNote").value});
+  save();closeM();e.target.reset();draw();
+}
+function delR(id){if(!user)return;if(confirm("確定要刪除此排程？")){raids=raids.filter(r=>r.id!==id);save();draw();}}
+updateAuthUI();draw();
 </script>
 </body>
 </html>
